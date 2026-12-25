@@ -1,9 +1,12 @@
 :root {
-  --bg: #08090D;
-  --bg-secondary: #11131A;
+  --bg: #03040A;
+  --bg-secondary: #080D1C;
+  --cosmic-purple: #6D4AFF;
+  --nebula-blue: #4169E1;
+  --starlight: #F5F7FF;
   --glass: rgba(255, 255, 255, 0.05);
   --glass-border: rgba(255, 255, 255, 0.12);
-  --text: #F5F5F7;
+  --text: #F5F7FF;
   --muted: #A1A1AA;
   --purple: #A78BFA;
   --blue: #60A5FA;
@@ -23,9 +26,8 @@ body {
   color: var(--text);
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 70% 50% at 12% 0%, rgba(167, 139, 250, 0.10), transparent 65%),
-    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(96, 165, 250, 0.10), transparent 65%),
-    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(17, 19, 26, 0.9), transparent 70%);
+    radial-gradient(ellipse 70% 50% at 12% 0%, rgba(109, 74, 255, 0.08), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(65, 105, 225, 0.08), transparent 65%);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -39,6 +41,15 @@ body {
   overflow: hidden;
 }
 
+.cosmos {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
 .ambient-glow {
   position: absolute;
   width: 42vw;
@@ -46,21 +57,21 @@ body {
   max-width: 560px;
   max-height: 560px;
   border-radius: 50%;
-  filter: blur(110px);
-  opacity: 0.45;
+  filter: blur(120px);
+  opacity: 0.28;
   animation: ambientDrift 22s ease-in-out infinite alternate;
 }
 
 .ambient-glow--purple {
   top: -14%;
   left: -10%;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(109, 74, 255, 0.24), transparent 70%);
 }
 
 .ambient-glow--blue {
   top: 10%;
   right: -14%;
-  background: radial-gradient(circle, rgba(96, 165, 250, 0.20), transparent 70%);
+  background: radial-gradient(circle, rgba(65, 105, 225, 0.22), transparent 70%);
   animation-delay: -9s;
   animation-duration: 26s;
 }
@@ -68,106 +79,9 @@ body {
 .ambient-glow--deep {
   bottom: -20%;
   left: 30%;
-  background: radial-gradient(circle, rgba(76, 29, 149, 0.16), transparent 70%);
+  background: radial-gradient(circle, rgba(109, 74, 255, 0.16), transparent 70%);
   animation-delay: -15s;
   animation-duration: 30s;
-}
-
-.milkyway,
-.milkyway-dust,
-.milkyway-stars {
-  position: absolute;
-  top: 46%;
-  left: 50%;
-  width: 180vmax;
-  height: 44vmax;
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(-26deg);
-  pointer-events: none;
-}
-
-.milkyway {
-  background:
-    radial-gradient(ellipse 30% 42% at 52% 50%, rgba(245, 245, 247, 0.10), transparent 72%),
-    radial-gradient(ellipse 45% 50% at 32% 48%, rgba(96, 165, 250, 0.16), transparent 72%),
-    radial-gradient(ellipse 48% 52% at 70% 54%, rgba(167, 139, 250, 0.18), transparent 72%),
-    linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.06) 22%, rgba(167, 139, 250, 0.10) 52%, rgba(96, 165, 250, 0.06) 78%, transparent);
-  -webkit-mask-image: radial-gradient(ellipse 52% 48% at 50% 50%, #000 20%, rgba(0, 0, 0, 0.7) 55%, transparent 82%);
-  mask-image: radial-gradient(ellipse 52% 48% at 50% 50%, #000 20%, rgba(0, 0, 0, 0.7) 55%, transparent 82%);
-  filter: blur(26px);
-  animation: milkywayShimmer 20s ease-in-out infinite alternate;
-}
-
-.milkyway-dust {
-  height: 30vmax;
-  background:
-    linear-gradient(180deg, transparent 34%, rgba(8, 9, 13, 0.88) 47%, rgba(8, 9, 13, 0.94) 53%, transparent 66%),
-    radial-gradient(ellipse 18% 30% at 38% 52%, rgba(8, 9, 13, 0.9), transparent 75%),
-    radial-gradient(ellipse 22% 28% at 64% 46%, rgba(8, 9, 13, 0.85), transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 25%, transparent 80%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 25%, transparent 80%);
-  filter: blur(12px);
-  opacity: 0.9;
-}
-
-.milkyway-stars {
-  height: 36vmax;
-  background-image:
-    radial-gradient(1px 1px at 14px 18px, rgba(245, 245, 247, 0.85), transparent),
-    radial-gradient(1px 1px at 48px 42px, rgba(167, 139, 250, 0.8), transparent),
-    radial-gradient(1px 1px at 86px 12px, rgba(245, 245, 247, 0.75), transparent),
-    radial-gradient(1px 1px at 104px 58px, rgba(96, 165, 250, 0.8), transparent),
-    radial-gradient(1px 1px at 32px 74px, rgba(245, 245, 247, 0.7), transparent),
-    radial-gradient(1px 1px at 70px 88px, rgba(167, 139, 250, 0.75), transparent),
-    radial-gradient(1px 1px at 122px 30px, rgba(245, 245, 247, 0.8), transparent);
-  background-size: 140px 100px;
-  -webkit-mask-image: radial-gradient(ellipse 50% 48% at 50% 50%, #000 15%, rgba(0, 0, 0, 0.65) 55%, transparent 85%);
-  mask-image: radial-gradient(ellipse 50% 48% at 50% 50%, #000 15%, rgba(0, 0, 0, 0.65) 55%, transparent 85%);
-  animation: milkywayDrift 45s ease-in-out infinite alternate, starTwinkle 4s ease-in-out infinite alternate;
-}
-
-.stars {
-  position: absolute;
-  inset: -30%;
-  pointer-events: none;
-}
-
-.stars--far {
-  background-image:
-    radial-gradient(1px 1px at 24px 38px, rgba(245, 245, 247, 0.75), transparent),
-    radial-gradient(1px 1px at 118px 84px, rgba(167, 139, 250, 0.65), transparent),
-    radial-gradient(1px 1px at 210px 26px, rgba(245, 245, 247, 0.6), transparent),
-    radial-gradient(1px 1px at 62px 196px, rgba(96, 165, 250, 0.65), transparent),
-    radial-gradient(1px 1px at 172px 164px, rgba(245, 245, 247, 0.7), transparent),
-    radial-gradient(1px 1px at 254px 220px, rgba(167, 139, 250, 0.6), transparent),
-    radial-gradient(1px 1px at 96px 262px, rgba(245, 245, 247, 0.55), transparent);
-  background-size: 280px 280px;
-  opacity: 0.45;
-  animation: starDrift 140s ease-in-out infinite alternate, starTwinkle 5s ease-in-out infinite alternate;
-}
-
-.stars--mid {
-  background-image:
-    radial-gradient(1.5px 1.5px at 52px 70px, rgba(245, 245, 247, 0.85), transparent),
-    radial-gradient(1.5px 1.5px at 186px 42px, rgba(96, 165, 250, 0.8), transparent),
-    radial-gradient(1.5px 1.5px at 132px 158px, rgba(167, 139, 250, 0.8), transparent),
-    radial-gradient(1.5px 1.5px at 238px 126px, rgba(245, 245, 247, 0.75), transparent),
-    radial-gradient(1.5px 1.5px at 30px 224px, rgba(245, 245, 247, 0.7), transparent),
-    radial-gradient(1.5px 1.5px at 204px 246px, rgba(96, 165, 250, 0.75), transparent);
-  background-size: 260px 260px;
-  opacity: 0.5;
-  animation: starDriftReverse 95s ease-in-out infinite alternate, starTwinkle 3.6s ease-in-out 1.2s infinite alternate;
-}
-
-.stars--near {
-  background-image:
-    radial-gradient(2px 2px at 88px 54px, rgba(245, 245, 247, 0.9), transparent),
-    radial-gradient(2px 2px at 220px 190px, rgba(167, 139, 250, 0.85), transparent),
-    radial-gradient(2px 2px at 44px 178px, rgba(96, 165, 250, 0.85), transparent),
-    radial-gradient(2px 2px at 164px 268px, rgba(245, 245, 247, 0.8), transparent);
-  background-size: 300px 300px;
-  opacity: 0.45;
-  animation: starDrift 65s ease-in-out infinite alternate, starTwinkle 2.8s ease-in-out 0.6s infinite alternate;
 }
 
 .intro {
@@ -176,7 +90,7 @@ body {
   z-index: 50;
   display: grid;
   place-items: center;
-  background: rgba(8, 9, 13, 0.92);
+  background: rgba(3, 4, 10, 0.9);
   transition: opacity 0.9s ease, visibility 0.9s ease;
 }
 
@@ -191,7 +105,7 @@ body {
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, rgba(167, 139, 250, 0.65), rgba(96, 165, 250, 0.35) 45%, transparent 72%);
+  background: radial-gradient(circle at 35% 35%, rgba(109, 74, 255, 0.7), rgba(65, 105, 225, 0.4) 45%, transparent 72%);
   filter: blur(34px);
   animation: orbPulse 3.4s ease-in-out infinite;
 }
@@ -231,14 +145,16 @@ body {
 
 .glass-panel {
   position: relative;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), var(--glass));
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  background:
+    linear-gradient(145deg, rgba(167, 139, 250, 0.09), rgba(8, 13, 28, 0.58) 52%, rgba(65, 105, 225, 0.06)),
+    var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
-    0 18px 48px rgba(0, 0, 0, 0.42);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 28px rgba(109, 74, 255, 0.06),
+    0 18px 48px rgba(0, 0, 0, 0.55);
 }
 
 .glass-panel::before {
@@ -247,7 +163,7 @@ body {
   inset: 0 0 auto;
   height: 1px;
   border-radius: inherit;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 247, 255, 0.34), rgba(167, 139, 250, 0.34), rgba(65, 105, 225, 0.24), transparent);
   pointer-events: none;
 }
 
@@ -267,9 +183,9 @@ body {
   border-radius: 28px;
   overflow: hidden;
   background-image:
-    linear-gradient(135deg, rgba(167, 139, 250, 0.12), transparent 55%),
-    linear-gradient(315deg, rgba(96, 165, 250, 0.10), transparent 55%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.07), var(--glass));
+    linear-gradient(135deg, rgba(109, 74, 255, 0.18), transparent 55%),
+    linear-gradient(315deg, rgba(65, 105, 225, 0.14), transparent 55%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(8, 13, 28, 0.55));
 }
 
 .hero-top {
@@ -418,8 +334,8 @@ body {
   border-radius: 14px;
   font-weight: 600;
   color: var(--text);
-  border: 1px solid rgba(167, 139, 250, 0.38);
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.30), rgba(96, 165, 250, 0.22));
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: linear-gradient(135deg, rgba(109, 74, 255, 0.38), rgba(65, 105, 225, 0.28));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
@@ -485,9 +401,9 @@ body {
   gap: 12px;
   padding: 15px 18px;
   border-radius: 20px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), var(--glass));
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(20px) saturate(140%);
+  background: linear-gradient(145deg, rgba(167, 139, 250, 0.07), rgba(8, 13, 28, 0.5), rgba(65, 105, 225, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
@@ -591,9 +507,9 @@ body {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--muted);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: rgba(8, 13, 28, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .item-actions button:hover {
@@ -629,7 +545,7 @@ body {
   border-radius: 14px;
   font-size: 0.9rem;
   color: var(--text);
-  background: rgba(17, 19, 26, 0.88);
+  background: rgba(8, 13, 28, 0.9);
   border: 1px solid rgba(251, 113, 133, 0.4);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -692,53 +608,6 @@ body {
   }
 }
 
-@keyframes milkywayShimmer {
-  from {
-    transform: translate(-50%, -50%) rotate(-26deg) scale(1);
-    opacity: 0.75;
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(-26deg) scale(1.06);
-    opacity: 1;
-  }
-}
-
-@keyframes milkywayDrift {
-  from {
-    transform: translate(-50%, -50%) rotate(-26deg) translate3d(-2%, 0, 0);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(-26deg) translate3d(2%, 0, 0);
-  }
-}
-
-@keyframes starDrift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-6%, 4%, 0);
-  }
-}
-
-@keyframes starDriftReverse {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(5%, -5%, 0);
-  }
-}
-
-@keyframes starTwinkle {
-  from {
-    opacity: 0.28;
-  }
-  to {
-    opacity: 0.7;
-  }
-}
-
 @media (max-width: 560px) {
   .container {
     margin: 24px auto 56px;
@@ -770,10 +639,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .ambient-glow,
-  .milkyway,
-  .milkyway-dust,
-  .milkyway-stars,
-  .stars,
   .intro-orb,
   .intro-content,
   .container {
