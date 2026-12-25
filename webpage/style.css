@@ -1,4 +1,140 @@
-/* CSS: หน้าตา สี ขนาด ตำแหน่ง */
+:root {
+  --primary: #7c3aed;
+  --ink: #221c4a;
+  --muted: #625f82;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans Thai", "Sarabun", system-ui, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, #f9f7ff, #eef2ff);
+  line-height: 1.6;
+}
+
+.container {
+  width: min(560px, calc(100% - 32px));
+  margin: 64px auto;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 1.8rem;
+}
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.add-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 12px;
+  font: inherit;
+  background: #fff;
+}
+
+.add-form button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: var(--primary);
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+}
+
+.item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  border-radius: 14px;
+}
+
+.item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.item label > input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+}
+
+.edit-input {
+  min-width: 0;
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+
+.item.is-done span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.item-actions button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--primary);
+  background: rgba(124, 58, 237, 0.1);
+}
+
+.item-actions .btn-save {
+  color: #fff;
+  background: var(--primary);
+}
+
+.item-actions .btn-delete {
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.08);
 }
