@@ -1,4 +1,4 @@
-const items = [];
+let items = [];
 let editingIndex = null;
 let editValue = "";
 
@@ -7,12 +7,16 @@ const itemInput = document.getElementById("itemInput");
 const itemList = document.getElementById("itemList");
 const emptyMessage = document.getElementById("emptyMessage");
 
-function saveEdit(index) {
+async function saveEdit(index) {
   const title = editValue.trim();
   if (!title) return;
-  items[index].title = title;
+  await fetch(`/api/items/${items[index].id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title }),
+  });
   editingIndex = null;
-  render();
+  await loadItems();
 }
 
 function render() {
@@ -27,9 +31,13 @@ function render() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = item.done;
-    checkbox.addEventListener("change", () => {
-      item.done = checkbox.checked;
-      render();
+    checkbox.addEventListener("change", async () => {
+      await fetch(`/api/items/${item.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ done: checkbox.checked }),
+      });
+      await loadItems();
     });
 
     if (editingIndex === index) {
@@ -89,10 +97,10 @@ function render() {
       remove.type = "button";
       remove.className = "btn-delete";
       remove.textContent = "ลบ";
-      remove.addEventListener("click", () => {
-        items.splice(index, 1);
+      remove.addEventListener("click", async () => {
+        await fetch(`/api/items/${item.id}`, { method: "DELETE" });
         editingIndex = null;
-        render();
+        await loadItems();
       });
       actions.append(edit, remove);
     }
@@ -102,15 +110,25 @@ function render() {
   });
 }
 
-addForm.addEventListener("submit", (event) => {
+addForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const title = itemInput.value.trim();
   if (!title) return;
-  items.push({ title, done: false });
+  await fetch("/api/items", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title }),
+  });
   itemInput.value = "";
-  render();
+  await loadItems();
   itemList.lastElementChild.scrollIntoView({ block: "nearest", behavior: "smooth" });
   itemInput.focus({ preventScroll: true });
 });
 
-render();
+async function loadItems() {
+  const response = await fetch("/api/items");
+  items = await response.json();
+  render();
+}
+
+loadItems();
