@@ -3,19 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090D">
   <title>การบ้านของฉัน</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-glow ambient-glow--purple"></span>
+    <span class="ambient-glow ambient-glow--blue"></span>
+    <span class="ambient-glow ambient-glow--deep"></span>
+    <div class="milkyway"></div>
+    <div class="milkyway-dust"></div>
+    <div class="milkyway-stars"></div>
+    <div class="stars stars--far"></div>
+    <div class="stars stars--mid"></div>
+    <div class="stars stars--near"></div>
+  </div>
+
+  <div id="intro" class="intro">
+    <div class="intro-orb" aria-hidden="true"></div>
+    <div class="intro-content">
+      <span class="intro-kicker">ยินดีต้อนรับ</span>
+      <h2 class="intro-title">การบ้านของฉัน</h2>
+      <p class="intro-subtitle">กำลังเตรียมพื้นที่ของคุณ</p>
+    </div>
+  </div>
+
   <main class="container">
-    <h1>การบ้านของฉัน</h1>
-    <form id="addForm" class="add-form">
-      <input id="itemInput" type="text" placeholder="พิมพ์ชื่อการบ้าน" autocomplete="off" required>
-      <button type="submit">เพิ่มการบ้าน</button>
-    </form>
-    <p id="emptyMessage" class="empty">ยังไม่มีรายการการบ้าน</p>
-    <ul id="itemList" class="item-list"></ul>
+    <header class="hero glass-panel">
+      <div class="hero-top">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>แดชบอร์ดการบ้าน</span>
+        <span id="todayLabel" class="hero-date">วันนี้</span>
+      </div>
+      <h1>การบ้านของฉัน</h1>
+      <p class="hero-subtitle">พื้นที่เงียบสงบสำหรับจัดการรายการการบ้านของคุณ</p>
+      <div class="progress">
+        <div class="progress-meta">
+          <span>ความคืบหน้า</span>
+          <span id="progressText">0 / 0</span>
+        </div>
+        <div class="progress-track"><span id="progressFill" class="progress-fill"></span></div>
+      </div>
+    </header>
+
+    <section class="composer glass-panel" aria-label="เพิ่มการบ้าน">
+      <div class="section-head">
+        <h2>เพิ่มรายการใหม่</h2>
+      </div>
+      <form id="addForm" class="add-form">
+        <input id="itemInput" type="text" placeholder="พิมพ์ชื่อการบ้าน..." autocomplete="off" required>
+        <button type="submit" class="btn-primary">เพิ่มการบ้าน</button>
+      </form>
+    </section>
+
+    <section class="dashboard" aria-label="การบ้านวันนี้">
+      <div class="section-head dashboard-head">
+        <div>
+          <span class="section-kicker">วันนี้</span>
+          <h2>การบ้านวันนี้</h2>
+        </div>
+        <span id="itemCount" class="count-pill">0 รายการ</span>
+      </div>
+      <p id="emptyMessage" class="empty glass-panel">ยังไม่มีรายการการบ้าน</p>
+      <ul id="itemList" class="item-list"></ul>
+    </section>
   </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>

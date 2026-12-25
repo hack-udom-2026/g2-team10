@@ -6,42 +6,57 @@ import { env } from "cloudflare:workers";
 const app = express();
 app.use(express.json());
 
-let items = [
-  { id: 1, title: "ฝึกพิมพ์ดีดภาษาไทย 10 นาที", done: false },
-  { id: 2, title: "ทำแบบฝึกหัดวิทยาศาสตร์เรื่องแรง", done: false },
-  { id: 3, title: "บันทึกสิบบัตรคำศัพท์ภาษาอังกฤษ", done: false },
-];
-let nextId = 4;
+let tableReady;
 
-app.get("/api/items", (req, res) => {
-  res.json(items);
+async function getDb() {
+  if (!tableReady) {
+    tableReady = env.DB.prepare(`
+      CREATE TABLE IF NOT EXISTS items (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL,
+        done INTEGER NOT NULL DEFAULT 0
+      )
+    `).run();
+  }
+  await tableReady;
+  return env.DB;
+}
+
+app.get("/api/items", async (req, res) => {
+  const db = await getDb();
+  const { results } = await db.prepare("SELECT id, title, done FROM items ORDER BY id").all();
+  res.json(results);
 });
 
-app.post("/api/items", (req, res) => {
+app.post("/api/items", async (req, res) => {
   const title = typeof req.body?.title === "string" ? req.body.title.trim() : "";
   if (!title) return res.status(400).json({ error: "ชื่อการบ้านว่าง" });
-  const item = { id: nextId++, title, done: false };
-  items.push(item);
+  const db = await getDb();
+  const item = await db.prepare(
+    "INSERT INTO items (title, done) VALUES (?, 0) RETURNING *"
+  ).bind(title).first();
   res.status(201).json(item);
 });
 
-app.put("/api/items/:id", (req, res) => {
+app.put("/api/items/:id", async (req, res) => {
+  const db = await getDb();
   const id = Number(req.params.id);
-  const item = items.find((entry) => entry.id === id);
-  if (!item) return res.status(404).json({ error: "ไม่พบรายการ" });
-  if (typeof req.body?.title === "string") {
-    const title = req.body.title.trim();
-    if (title) item.title = title;
-  }
-  if (typeof req.body?.done === "boolean") item.done = req.body.done;
+  const current = await db.prepare("SELECT * FROM items WHERE id = ?").bind(id).first();
+  if (!current) return res.status(404).json({ error: "ไม่พบรายการ" });
+  const title = typeof req.body?.title === "string" ? req.body.title.trim() : current.title;
+  if (!title) return res.status(400).json({ error: "ชื่อการบ้านว่าง" });
+  const done = typeof req.body?.done === "boolean" ? Number(req.body.done) : current.done;
+  const item = await db.prepare(
+    "UPDATE items SET title = ?, done = ? WHERE id = ? RETURNING *"
+  ).bind(title, done, id).first();
   res.json(item);
 });
 
-app.delete("/api/items/:id", (req, res) => {
+app.delete("/api/items/:id", async (req, res) => {
+  const db = await getDb();
   const id = Number(req.params.id);
-  const index = items.findIndex((entry) => entry.id === id);
-  if (index === -1) return res.status(404).json({ error: "ไม่พบรายการ" });
-  items.splice(index, 1);
+  const result = await db.prepare("DELETE FROM items WHERE id = ?").bind(id).run();
+  if (result.meta.changes === 0) return res.status(404).json({ error: "ไม่พบรายการ" });
   res.status(204).end();
 });
 

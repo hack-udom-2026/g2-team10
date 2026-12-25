@@ -6,11 +6,50 @@ const addForm = document.getElementById("addForm");
 const itemInput = document.getElementById("itemInput");
 const itemList = document.getElementById("itemList");
 const emptyMessage = document.getElementById("emptyMessage");
+const intro = document.getElementById("intro");
+const itemCount = document.getElementById("itemCount");
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+const todayLabel = document.getElementById("todayLabel");
+const toast = document.getElementById("toast");
+
+let toastTimer;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3000);
+}
+
+async function request(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) showToast("ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้");
+  return response;
+}
+
+function hideIntro() {
+  if (intro.classList.contains("is-hidden")) return;
+  intro.classList.add("is-hidden");
+}
+
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  hideIntro();
+} else {
+  setTimeout(hideIntro, 1600);
+  intro.addEventListener("click", hideIntro);
+}
+
+todayLabel.textContent = new Date().toLocaleDateString("th-TH", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
 async function saveEdit(index) {
   const title = editValue.trim();
   if (!title) return;
-  await fetch(`/api/items/${items[index].id}`, {
+  await request(`/api/items/${items[index].id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title }),
@@ -23,6 +62,11 @@ function render() {
   itemList.replaceChildren();
   emptyMessage.hidden = items.length > 0;
 
+  const doneCount = items.filter((item) => item.done).length;
+  itemCount.textContent = `${items.length} รายการ`;
+  progressText.textContent = `${doneCount} / ${items.length}`;
+  progressFill.style.width = items.length ? `${(doneCount / items.length) * 100}%` : "0%";
+
   items.forEach((item, index) => {
     const li = document.createElement("li");
     li.className = item.done ? "item is-done" : "item";
@@ -32,7 +76,7 @@ function render() {
     checkbox.type = "checkbox";
     checkbox.checked = item.done;
     checkbox.addEventListener("change", async () => {
-      await fetch(`/api/items/${item.id}`, {
+      await request(`/api/items/${item.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ done: checkbox.checked }),
@@ -98,7 +142,7 @@ function render() {
       remove.className = "btn-delete";
       remove.textContent = "ลบ";
       remove.addEventListener("click", async () => {
-        await fetch(`/api/items/${item.id}`, { method: "DELETE" });
+        await request(`/api/items/${item.id}`, { method: "DELETE" });
         editingIndex = null;
         await loadItems();
       });
@@ -114,7 +158,7 @@ addForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const title = itemInput.value.trim();
   if (!title) return;
-  await fetch("/api/items", {
+  await request("/api/items", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title }),
@@ -126,7 +170,7 @@ addForm.addEventListener("submit", async (event) => {
 });
 
 async function loadItems() {
-  const response = await fetch("/api/items");
+  const response = await request("/api/items");
   items = await response.json();
   render();
 }
